@@ -210,20 +210,22 @@ export class Utils {
     return formatNumber(value, navigator.language, format);
   }
 
-  public static formatString(value: string, format: 'title' | 'sentence' | 'upper' | 'lower') {
+  public static formatString(value: string, format: 'lower' | 'sentence' | 'title' | 'upper') {
     if (!isDefined(value)) {
       return value;
     }
 
     switch (format) {
+      case 'lower':
+        return value.toLocaleLowerCase(navigator.language);
+      case 'sentence':
+        return value.replace(/(^\w{1}|\.\s*\w{1})/g, (match) => {
+          return match.toLocaleUpperCase(navigator.language);
+        });
       case 'title':
         return value.toLocaleLowerCase(navigator.language).replace(/(?:^|\s)\w/g, (match) => {
           return match.toLocaleUpperCase(navigator.language);
         });
-      case 'sentence':
-        return value.replace(/^\w/, (c) => c.toLocaleUpperCase(navigator.language)).toLocaleLowerCase(navigator.language);
-      case 'lower':
-        return value.toLocaleLowerCase(navigator.language);
       case 'upper':
         return value.toLocaleUpperCase(navigator.language);
       default:

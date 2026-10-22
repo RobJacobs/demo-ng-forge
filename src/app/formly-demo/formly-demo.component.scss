@@ -9,12 +9,10 @@
 ::ng-deep {
   formly {
 
-    &-field {
-      display: block;
-    }
-
+    &-field,
     &-form,
     &-group,
+    &-list,
     &-template {
       display: contents;
     }
@@ -33,6 +31,16 @@
     &--container-flex {
       display: flex;
       gap: 16px;
+    }
+
+    &-list {
+      &--delete {
+        background-color: var(--forge-theme-error-container);
+        border: 1px solid var(--forge-theme-error);
+        border-radius: var(--forge-shape-medium);
+        padding: 8px;
+        margin: 8px;
+      }
     }
   }
 }

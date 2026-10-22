@@ -1,7 +1,7 @@
 {
   "displayOnly": {
-    "field01": "Field 01 value updated",
-    "field02": "Field 02 value updated"
+    "field01": "Field 01 value",
+    "field02": "Field 02 value"
   },
   "firstName": "first",
   "lastName": "last",
@@ -21,14 +21,5 @@
     "field01": "Tab 02 field 01 value",
     "field02": "Tab 02 field 02 value"
   },
-  "pets": [
-    {
-      "name": "Name 01",
-      "type": "Type 01"
-    },
-    {
-      "name": "Name 02",
-      "type": "Type 02"
-    }
-  ]
+  "pets": []
 }
